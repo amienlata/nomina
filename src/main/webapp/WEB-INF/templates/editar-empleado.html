@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar empleado | Gestión de Nóminas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<section class="hero">
+    <div class="wrap">
+        <span class="eyebrow">GESTIÓN EMPRESARIAL</span>
+        <h1>Editar empleado</h1>
+        <p>Actualiza la información del trabajador.</p>
+    </div>
+</section>
+
+<main class="wrap narrow">
+    <a class="back" th:href="@{/empleados}">← Volver al listado</a>
+
+    <section class="panel">
+        <h2>Modificar datos</h2>
+        <p>Realiza los cambios necesarios y guarda la información.</p>
+
+        <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+        <form th:action="@{/empleados/actualizar}" method="post">
+
+            <label>DNI</label>
+            <input type="text" name="dni"
+                   th:value="${empleado != null ? empleado.dni : dni}"
+                   readonly>
+
+            <label>Nombre completo</label>
+            <input type="text" name="nombre"
+                   th:value="${empleado != null ? empleado.nombre : nombre}"
+                   required>
+
+            <label>Sexo</label>
+            <select name="sexo">
+                <option value="M"
+                        th:selected="${empleado != null ? empleado.sexo == 'M' : sexo == 'M'}">
+                    Masculino
+                </option>
+                <option value="F"
+                        th:selected="${empleado != null ? empleado.sexo == 'F' : sexo == 'F'}">
+                    Femenino
+                </option>
+            </select>
+
+            <div class="form-grid">
+                <div>
+                    <label>Categoría</label>
+                    <input type="number" name="categoria" min="1" max="10"
+                           th:value="${empleado != null ? empleado.categoria : categoria}"
+                           required>
+                </div>
+                <div>
+                    <label>Años trabajados</label>
+                    <input type="number" name="anyos" min="0"
+                           th:value="${empleado != null ? empleado.anyos : anyos}"
+                           required>
+                </div>
+            </div>
+
+            <button type="submit">Guardar cambios</button>
+            <a class="button secondary" th:href="@{/empleados}">Cancelar</a>
+        </form>
+    </section>
+</main>
+
+<footer>Gestión de Nóminas · Aplicación empresarial</footer>
+
+</body>
+</html>

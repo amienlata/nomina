@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Empleados | Gestión de Nóminas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<section class="hero">
+    <div class="wrap">
+        <span class="eyebrow">GESTIÓN EMPRESARIAL</span>
+        <h1>Empleados</h1>
+        <p>Administra la información de tu plantilla.</p>
+    </div>
+</section>
+
+<main class="wrap">
+
+    <a class="back" th:href="@{/}">← Volver al inicio</a>
+
+    <section class="panel">
+        <h2>Buscar empleados</h2>
+        <p>Utiliza los filtros para localizar empleados.</p>
+
+        <form th:action="@{/empleados/buscar}" method="get">
+            <div class="form-grid">
+                <div>
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" th:value="${nombre}">
+                </div>
+                <div>
+                    <label>DNI</label>
+                    <input type="text" name="dni" th:value="${dni}">
+                </div>
+                <div>
+                    <label>Sexo</label>
+                    <select name="sexo">
+                        <option value="">Todos</option>
+                        <option value="M" th:selected="${sexo == 'M'}">Masculino</option>
+                        <option value="F" th:selected="${sexo == 'F'}">Femenino</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Categoría</label>
+                    <input type="number" name="categoria" min="1" max="10" th:value="${categoria}">
+                </div>
+                <div>
+                    <label>Años trabajados</label>
+                    <input type="number" name="anyos" min="0" th:value="${anyos}">
+                </div>
+            </div>
+
+            <button type="submit">Buscar</button>
+            <a class="button secondary" th:href="@{/empleados}">Limpiar filtros</a>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Listado de empleados</h2>
+        <p>Consulta los datos y salarios de los empleados registrados.</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>DNI</th>
+                    <th>Nombre</th>
+                    <th>Sexo</th>
+                    <th>Categoría</th>
+                    <th>Años</th>
+                    <th>Sueldo</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="empleado : ${empleados}">
+                    <td th:text="${empleado.dni}"></td>
+                    <td th:text="${empleado.nombre}"></td>
+                    <td th:text="${empleado.sexo}"></td>
+                    <td th:text="${empleado.categoria}"></td>
+                    <td th:text="${empleado.anyos}"></td>
+                    <td th:text="${sueldos[empleado.dni] != null ? sueldos[empleado.dni] + ' €' : 'Sin nómina'}"></td>
+                    <td>
+                        <a class="button" th:href="@{/empleados/editar/{dni}(dni=${empleado.dni})}">Editar</a>
+
+                        <form th:action="@{/empleados/eliminar/{dni}(dni=${empleado.dni})}"
+                              method="post"
+                              style="display:inline"
+                              onsubmit="return confirm('¿Seguro que quieres eliminar este empleado?')">
+                            <button type="submit" style="background:#9f2635">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(empleados)}">
+                    <td colspan="7">No se han encontrado empleados.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            <a class="button" th:href="@{/empleados/nuevo}">+ Dar de alta un empleado</a>
+        </p>
+    </section>
+
+</main>
+
+<footer>Gestión de Nóminas · Aplicación empresarial</footer>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de Nóminas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<section class="hero">
+    <div class="wrap">
+        <span class="eyebrow">GESTIÓN EMPRESARIAL</span>
+        <h1>Gestión de Nóminas</h1>
+        <p>Administra empleados, consulta salarios y gestiona tus nóminas desde un único lugar.</p>
+    </div>
+</section>
+
+<main class="wrap narrow">
+    <section class="panel">
+        <span class="eyebrow">PANEL PRINCIPAL</span>
+        <h2>¿Qué quieres hacer?</h2>
+        <p>Selecciona una de las opciones para continuar.</p>
+
+        <div class="menu">
+            <a class="menu-card" th:href="@{/empleados}">
+                <span class="number">01</span>
+                <span>
+                    <strong>Gestión de empleados</strong>
+                    <small>Consultar, añadir, modificar y eliminar empleados.</small>
+                </span>
+                <b>→</b>
+            </a>
+
+            <a class="menu-card" th:href="@{/nominas}">
+                <span class="number">02</span>
+                <span>
+                    <strong>Consulta de nóminas</strong>
+                    <small>Consultar salarios y nóminas de los empleados.</small>
+                </span>
+                <b>→</b>
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer>Gestión de Nóminas · Aplicación empresarial</footer>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Consulta de nóminas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<section class="hero">
+    <div class="wrap">
+        <span class="eyebrow">GESTIÓN EMPRESARIAL</span>
+        <h1>Consulta de nóminas</h1>
+        <p>Consulta y actualiza el salario de tus empleados.</p>
+    </div>
+</section>
+
+<main class="wrap narrow">
+
+    <a class="back" th:href="@{/}">← Volver al inicio</a>
+
+    <section class="panel">
+        <h2>Buscar nómina</h2>
+        <p>Introduce el DNI del empleado que deseas consultar.</p>
+
+        <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+        <form th:action="@{/nominas/consultar}" method="get">
+            <label>DNI del empleado</label>
+            <input type="text" name="dni" placeholder="Ej. 12345678A" required>
+            <button type="submit">Consultar salario</button>
+        </form>
+    </section>
+
+    <section class="panel" th:if="${empleado != null}">
+        <span class="eyebrow">RESULTADO DE LA CONSULTA</span>
+        <h2>Datos del empleado</h2>
+
+        <p><strong>Nombre:</strong>
+            <span th:text="${empleado.nombre}"></span>
+        </p>
+
+        <p><strong>DNI:</strong>
+            <span th:text="${empleado.dni}"></span>
+        </p>
+
+        <p><strong>Categoría:</strong>
+            <span th:text="${empleado.categoria}"></span>
+        </p>
+
+        <p><strong>Años trabajados:</strong>
+            <span th:text="${empleado.anyos}"></span>
+        </p>
+
+        <div class="salary">
+            <span>Sueldo actual</span>
+            <strong class="amount"
+                    th:text="${sueldo != null ? sueldo + ' €' : 'Sin nómina'}">
+            </strong>
+        </div>
+
+        <form th:action="@{/nominas/recalcular}" method="post">
+            <input type="hidden" name="dni" th:value="${empleado.dni}">
+            <button type="submit">Recalcular nómina</button>
+        </form>
+    </section>
+
+</main>
+
+<footer>Gestión de Nóminas · Aplicación empresarial</footer>
+
+</body>
+</html>
