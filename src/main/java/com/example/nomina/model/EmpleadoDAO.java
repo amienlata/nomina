@@ -1,3 +1,4 @@
+
 package com.example.nomina.model;
 
 import java.sql.Connection;
@@ -6,22 +7,21 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import org.springframework.stereotype.Repository;
 
-/**
- * Acceso a datos de empleados y nóminas.
- */
+import org.springframework.stereotype.Repository;
 
 @Repository
 public class EmpleadoDAO {
 
+    private final ConexionBD conexionBD;
+
+    public EmpleadoDAO(ConexionBD conexionBD) {
+        this.conexionBD = conexionBD;
+    }
+
     /**
      * Inserta un empleado en la base de datos.
-     *
-     * @param empleado empleado a insertar
-     * @throws SQLException si ocurre un error
      */
-
     public void insertarEmpleado(Empleado empleado)
             throws SQLException {
 
@@ -30,9 +30,8 @@ public class EmpleadoDAO {
                         "(dni, nombre, sexo, categoria, anyos) " +
                         "VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement ps =
-                     conexion.prepareStatement(sql)) {
+        try (Connection conexion = conexionBD.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, empleado.dni);
             ps.setString(2, empleado.nombre);
@@ -46,11 +45,7 @@ public class EmpleadoDAO {
 
     /**
      * Inserta o actualiza el salario de un empleado.
-     *
-     * @param empleado empleado
-     * @throws SQLException si ocurre un error
      */
-
     public void guardarSueldo(Empleado empleado)
             throws SQLException {
 
@@ -60,9 +55,8 @@ public class EmpleadoDAO {
                 "INSERT INTO Nominas (dni, sueldo) VALUES (?, ?) " +
                         "ON DUPLICATE KEY UPDATE sueldo = VALUES(sueldo)";
 
-        try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement ps =
-                     conexion.prepareStatement(sql)) {
+        try (Connection conexion = conexionBD.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, empleado.dni);
             ps.setInt(2, sueldo);
@@ -73,11 +67,7 @@ public class EmpleadoDAO {
 
     /**
      * Inserta un empleado y calcula automáticamente su sueldo.
-     *
-     * @param empleado empleado
-     * @throws SQLException si ocurre un error
      */
-
     public void altaEmpleado(Empleado empleado)
             throws SQLException {
 
@@ -87,12 +77,7 @@ public class EmpleadoDAO {
 
     /**
      * Busca un empleado por su DNI.
-     *
-     * @param dni DNI del empleado
-     * @return empleado encontrado o null
-     * @throws SQLException si ocurre un error
      */
-
     public Empleado buscarEmpleado(String dni)
             throws SQLException {
 
@@ -100,9 +85,8 @@ public class EmpleadoDAO {
                 "SELECT nombre, dni, sexo, categoria, anyos " +
                         "FROM Empleados WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement ps =
-                     conexion.prepareStatement(sql)) {
+        try (Connection conexion = conexionBD.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, dni);
 
@@ -134,29 +118,23 @@ public class EmpleadoDAO {
 
     /**
      * Obtiene todos los empleados.
-     *
-     * @return lista de empleados
-     * @throws SQLException si ocurre un error
      */
-
     public ArrayList<Empleado> obtenerTodos()
             throws SQLException {
 
-        ArrayList<Empleado> empleados =
-                new ArrayList<>();
+        ArrayList<Empleado> empleados = new ArrayList<>();
 
         String sql =
                 "SELECT nombre, dni, sexo, categoria, anyos " +
                         "FROM Empleados ORDER BY nombre";
 
-        try (Connection conexion = ConexionBD.conectar();
+        try (Connection conexion = conexionBD.conectar();
              Statement st = conexion.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
 
                 try {
-
                     Empleado empleado = new Empleado(
                             rs.getString("nombre"),
                             rs.getString("dni"),
@@ -182,21 +160,15 @@ public class EmpleadoDAO {
 
     /**
      * Obtiene el salario de un empleado.
-     *
-     * @param dni DNI
-     * @return salario
-     * @throws SQLException si ocurre un error
      */
-
     public Integer obtenerSueldo(String dni)
             throws SQLException {
 
         String sql =
                 "SELECT sueldo FROM Nominas WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement ps =
-                     conexion.prepareStatement(sql)) {
+        try (Connection conexion = conexionBD.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, dni);
 
@@ -214,11 +186,7 @@ public class EmpleadoDAO {
     /**
      * Actualiza los datos de un empleado.
      * El sueldo se recalcula automáticamente.
-     *
-     * @param empleado empleado con los nuevos datos
-     * @throws SQLException si ocurre un error
      */
-
     public void actualizarEmpleado(Empleado empleado)
             throws SQLException {
 
@@ -230,9 +198,8 @@ public class EmpleadoDAO {
                         "anyos = ? " +
                         "WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement ps =
-                     conexion.prepareStatement(sql)) {
+        try (Connection conexion = conexionBD.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setString(1, empleado.nombre);
             ps.setString(2, String.valueOf(empleado.sexo));
@@ -248,11 +215,7 @@ public class EmpleadoDAO {
 
     /**
      * Recalcula el sueldo de un empleado.
-     *
-     * @param dni DNI del empleado
-     * @throws SQLException si ocurre un error
      */
-
     public void recalcularSueldo(String dni)
             throws SQLException {
 
@@ -269,10 +232,7 @@ public class EmpleadoDAO {
 
     /**
      * Recalcula los salarios de todos los empleados.
-     *
-     * @throws SQLException si ocurre un error
      */
-
     public void recalcularTodos()
             throws SQLException {
 
@@ -285,19 +245,7 @@ public class EmpleadoDAO {
 
     /**
      * Busca empleados aplicando filtros opcionales.
-     *
-     * Los campos vacíos se ignoran, por lo que es posible
-     * buscar por uno o varios datos simultáneamente.
-     *
-     * @param nombre nombre o parte del nombre
-     * @param dni DNI completo o parcial
-     * @param sexo sexo del empleado
-     * @param categoria categoría del empleado, o null
-     * @param anyos años trabajados, o null
-     * @return lista de empleados que cumplen los filtros
-     * @throws SQLException si ocurre un error en la consulta
      */
-
     public ArrayList<Empleado> buscarEmpleados(
             String nombre,
             String dni,
@@ -308,7 +256,8 @@ public class EmpleadoDAO {
         ArrayList<Empleado> empleados = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder(
-                "SELECT nombre, dni, sexo, categoria, anyos FROM Empleados WHERE 1=1"
+                "SELECT nombre, dni, sexo, categoria, anyos " +
+                        "FROM Empleados WHERE 1=1"
         );
 
         ArrayList<Object> parametros = new ArrayList<>();
@@ -340,15 +289,18 @@ public class EmpleadoDAO {
 
         sql.append(" ORDER BY nombre");
 
-        try (Connection conexion = ConexionBD.conectar();
-             PreparedStatement ps = conexion.prepareStatement(sql.toString())) {
+        try (Connection conexion = conexionBD.conectar();
+             PreparedStatement ps =
+                     conexion.prepareStatement(sql.toString())) {
 
             for (int i = 0; i < parametros.size(); i++) {
                 ps.setObject(i + 1, parametros.get(i));
             }
 
             try (ResultSet rs = ps.executeQuery()) {
+
                 while (rs.next()) {
+
                     try {
                         Empleado empleado = new Empleado(
                                 rs.getString("nombre"),
@@ -362,7 +314,8 @@ public class EmpleadoDAO {
 
                     } catch (DatosNoCorrectosException e) {
                         throw new SQLException(
-                                "Datos incorrectos en la base de datos", e
+                                "Datos incorrectos en la base de datos",
+                                e
                         );
                     }
                 }
@@ -372,24 +325,35 @@ public class EmpleadoDAO {
         return empleados;
     }
 
-    public void eliminarEmpleado(String dni) throws SQLException {
+    /**
+     * Elimina un empleado y su nómina asociada.
+     */
+    public void eliminarEmpleado(String dni)
+            throws SQLException {
 
-        String sqlNominas = "DELETE FROM Nominas WHERE dni = ?";
-        String sqlEmpleados = "DELETE FROM Empleados WHERE dni = ?";
+        String sqlNominas =
+                "DELETE FROM Nominas WHERE dni = ?";
 
-        try (Connection conexion = ConexionBD.conectar()) {
+        String sqlEmpleados =
+                "DELETE FROM Empleados WHERE dni = ?";
+
+        try (Connection conexion = conexionBD.conectar()) {
 
             conexion.setAutoCommit(false);
 
             try {
-                // Primero eliminamos la nómina asociada
-                try (PreparedStatement ps = conexion.prepareStatement(sqlNominas)) {
+                // Primero eliminamos la nómina asociada.
+                try (PreparedStatement ps =
+                             conexion.prepareStatement(sqlNominas)) {
+
                     ps.setString(1, dni);
                     ps.executeUpdate();
                 }
 
-                // Después eliminamos el empleado
-                try (PreparedStatement ps = conexion.prepareStatement(sqlEmpleados)) {
+                // Después eliminamos el empleado.
+                try (PreparedStatement ps =
+                             conexion.prepareStatement(sqlEmpleados)) {
+
                     ps.setString(1, dni);
                     ps.executeUpdate();
                 }
